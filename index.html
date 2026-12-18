@@ -2,16 +2,236 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Angels" />
+  <meta name="theme-color" content="#3b2314" />
   <title>Angels Cookies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #f6efe9; color: #3b2314; }
-    header { background: #3b2314; color: #cfe8ff; padding: 20px; text-align: center; }
-    .card { background: #fff; border: 2px solid #9ec9f5; border-radius: 16px; padding: 16px; margin: 16px; }
+    :root {
+      --brown: #3b2314;
+      --brown-soft: #6b442a;
+      --cream: #f8f1eb;
+      --blue: #9ec9f5;
+      --blue-light: #e2f0ff;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Quicksand', system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      padding-bottom: 100px;
+    }
+
+    header {
+      background: var(--brown);
+      color: var(--blue-light);
+      text-align: center;
+      padding: 42px 20px 30px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 24px rgba(59, 35, 20, 0.16);
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.6rem;
+      margin: 0;
+      letter-spacing: 0.5px;
+      color: var(--white);
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      color: var(--blue);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin: 8px 0 14px;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 2px solid var(--blue);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(59, 35, 20, 0.06);
+    }
+
+    .card-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      color: var(--brown);
+    }
+
+    .card-info p {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      color: var(--brown-soft);
+      line-height: 1.35;
+    }
+
+    .price {
+      display: inline-block;
+      background: var(--blue-light);
+      color: var(--brown);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .add-btn {
+      background: var(--brown);
+      color: var(--white);
+      border: none;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .add-btn:active {
+      transform: scale(0.95);
+      background: var(--brown-soft);
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 488px;
+      background: var(--brown);
+      color: var(--white);
+      border: 2px solid var(--blue);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 28px rgba(59, 35, 20, 0.28);
+      z-index: 10;
+    }
+
+    .cart-bar button {
+      background: var(--blue);
+      color: var(--brown);
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <header><h1>Angels</h1></header>
-  <div class="card"><h2>Chocolate Cloud Cookie</h2><p>18 SAR</p></div>
+
+  <header>
+    <h1>Angels</h1>
+    <p>Homemade Cookies</p>
+  </header>
+
+  <main class="container">
+    <div class="section-title">Our Menu 🍪</div>
+
+    <div class="card">
+      <div class="card-info">
+        <h2>Chocolate Cloud Cookie</h2>
+        <p>Soft brown butter dough loaded with melted milk chocolate chunks.</p>
+        <span class="price">18 SAR</span>
+      </div>
+      <button class="add-btn" onclick="addToCart('Chocolate Cloud Cookie', 18)">+ Add</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h2>Red Velvet Dream</h2>
+        <p>Chewy cocoa cookie stuffed with creamy white chocolate chips.</p>
+        <span class="price">20 SAR</span>
+      </div>
+      <button class="add-btn" onclick="addToCart('Red Velvet Dream', 20)">+ Add</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h2>Double Choco Fudge</h2>
+        <p>Rich dark cocoa base with gooey triple chocolate centers.</p>
+        <span class="price">19 SAR</span>
+      </div>
+      <button class="add-btn" onclick="addToCart('Double Choco Fudge', 19)">+ Add</button>
+    </div>
+
+    <div class="card">
+      <div class="card-info">
+        <h2>Angels Box (6 pcs)</h2>
+        <p>Mix &amp; match your favorite homemade cookies for sharing.</p>
+        <span class="price">95 SAR</span>
+      </div>
+      <button class="add-btn" onclick="addToCart('Angels Box (6 pcs)', 95)">+ Add</button>
+    </div>
+  </main>
+
+  <div class="cart-bar" id="cartBar" style="display: none;">
+    <div>
+      <strong id="cartCount">0 items</strong> · <span id="cartTotal">0 SAR</span>
+    </div>
+    <button onclick="checkout()">Order</button>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      document.getElementById('cartBar').style.display = 'flex';
+      document.getElementById('cartCount').textContent =
+        cart.length + (cart.length === 1 ? ' item' : ' items');
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      document.getElementById('cartTotal').textContent = total + ' SAR';
+    }
+
+    function checkout() {
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      const summary = cart.map(i => '- ' + i.name + ' (' + i.price + ' SAR)').join('\n');
+      alert('Your Angels Order:\n' + summary + '\n\nTotal: ' + total + ' SAR');
+    }
+  </script>
+
 </body>
 </html>
